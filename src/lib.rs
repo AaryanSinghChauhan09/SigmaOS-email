@@ -148,4 +148,56 @@ mod tests {
     fn rejects_bad_header() {
         assert!(parse("no colon here\n\nbody").is_err());
     }
+
+    #[test]
+    fn parses_headers_case_insensitive_lookup() {
+        // Arrange
+        let raw = "FROM: bob@example.com\nSUBJECT: Hi\n\nBody";
+        // Act
+        let msg = parse(raw).unwrap();
+        // Assert
+        assert_eq!(msg.from(), Some("bob@example.com"));
+        assert_eq!(msg.subject(), Some("Hi"));
+    }
+
+    #[test]
+    fn non_multipart_detection() {
+        // Arrange
+        let raw = "Content-Type: text/plain; charset=utf-8\n\nhello";
+        // Act / Assert
+        assert!(!parse(raw).unwrap().is_multipart());
+    }
+
+    #[test]
+    fn missing_headers_return_none() {
+        // Arrange
+        let raw = "Subject: Only\n\nbody";
+        // Act
+        let msg = parse(raw).unwrap();
+        // Assert
+        assert!(msg.from().is_none());
+        assert_eq!(msg.subject(), Some("Only"));
+    }
+
+    #[test]
+    fn empty_body_when_no_separator() {
+        // Arrange
+        let raw = "From: a@b.com";
+        // Act
+        let msg = parse(raw).unwrap();
+        // Assert
+        assert_eq!(msg.body, "");
+        assert_eq!(msg.from(), Some("a@b.com"));
+    }
+
+    #[test]
+    fn duplicate_header_last_value_wins() {
+        // Arrange
+        let raw = "X-A: 1\nX-A: 2\n\nb";
+        // Act
+        let msg = parse(raw).unwrap();
+        // Assert
+        assert_eq!(msg.header("x-a"), Some("2"));
+    }
+
 }
