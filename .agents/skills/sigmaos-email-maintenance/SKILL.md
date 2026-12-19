@@ -1,6 +1,6 @@
 ---
 name: sigmaos-email-maintenance
-description: Maintain SigmaOS-email (system): Maintain SigmaOS-email implementation, tests, security, and SigmaOS fleet parity.
+description: "Maintain SigmaOS-email (system): Maintain SigmaOS-email implementation, tests, security, and SigmaOS fleet parity."
 ---
 
 # SigmaOS-email Maintenance & Parity Skill
