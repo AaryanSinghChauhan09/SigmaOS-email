@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** SigmaOS-email — SigmaOS component
+- **Description:** Email/mail component for SigmaOS — currently a minimal scaffold; see STATUS.md for maturity
 - **Category / Domain:** `system` (Offline-First Web Suite (Office, BI, Craft, Data, Apps))
 - **Primary Language:** `Rust` · **Source Files:** 1 (55 non-empty LOC) · **Dedicated Test Files:** 0
 - **Rust Safety Guard (`#![forbid(unsafe_code)]`):** Yes
