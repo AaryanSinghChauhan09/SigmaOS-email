@@ -1,6 +1,6 @@
 # SigmaOS-email Component Wiki
 
-SigmaOS SigmaOS-email component
+Email/mail component for SigmaOS — currently a minimal scaffold; see STATUS.md for maturity
 
 ## Overview
 
