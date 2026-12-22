@@ -6,7 +6,7 @@ Email/mail component for SigmaOS — currently a minimal scaffold; see STATUS.md
 
 SigmaOS-email is a SigmaOS component. **Language:** rust · **Tier:** 1
 
-**Provides:** (none declared)
+**Provides:** `sigmaos-email`
 
 **Depends on:** (none)
 

@@ -4,6 +4,10 @@ description = "Email/mail component for SigmaOS — currently a minimal scaffold
 tier=1
 language="rust"
 
+[contract]
+provides = ["sigmaos-email"]
+depends_on = []
+
 [maturity]
 status = "Scaffold"
 test_evidence = "cargo test"
