@@ -3,6 +3,7 @@ name="sigmaos-email"
 version="0.2.0"
 edition="2021"
 license="GPL-3.0-or-later"
+repository = "https://github.com/AaryanSinghChauhan09/SigmaOS-email"
 description="Local mail reader for SigmaOS — maildir + mbox list/read/count with MIME text extraction"
 [[bin]]
 name="sigmaos-email"
