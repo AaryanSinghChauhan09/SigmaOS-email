@@ -1,9 +1,14 @@
 # SigmaOS-email
 
 - **Description:** Email/mail component for SigmaOS — currently a minimal scaffold; see STATUS.md for maturity
-- **Language:** rust · **Maturity:** unknown
+- **Language:** rust · **Maturity:** Scaffold
 - **Implementation:** Rust crate — 1 source file(s), ~56 non-empty LOC
 - **Tests:** none detected
+- **Provides:** `sigmaos-email`
+
+## Test evidence
+
+cargo test
 
 ## Quick start
 
@@ -15,7 +20,7 @@ cargo run --release --
 
 ## What's next
 
-- Verify declared maturity against `cargo test` evidence in STATUS.md; close any gap before claiming a higher tier.
+- Implement the declared `[contract] provides` surface with real, tested code — no placeholders (see AGENTS.md).
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## Build & Test
