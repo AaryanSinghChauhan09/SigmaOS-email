@@ -24,9 +24,11 @@
 
 ## What's next
 
-- **Declared maturity:** `Scaffold`
-- **Test evidence:** cargo test
-- Implement the declared `[contract] provides` surface with real, tested code — no placeholders (see AGENTS.md).
+- **Declared maturity:** `Implemented`
+- **Next milestone:** MH folder support, threading, compose/reply via SMTP submission, notmuch-style query syntax
+- **Test evidence:** 8 AAA unit tests (header unfold, mbox split, maildir scan, QP/base64 decode, multipart extraction); clippy/fmt clean; smoke-tested on maildir + mbox fixtures
+- Declared next milestone: MH folder support, threading, compose/reply via SMTP submission, notmuch-style query syntax
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 <!-- sigmaos-whats-next:end -->

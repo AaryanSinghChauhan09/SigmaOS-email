@@ -1,6 +1,6 @@
 [component]
 name="SigmaOS-email"
-description = "Email/mail component for SigmaOS — currently a minimal scaffold; see STATUS.md for maturity"
+description = "Local mail reader for SigmaOS — maildir + mbox list/read/count with MIME text/plain extraction (QP + base64)"
 tier=1
 language="rust"
 
@@ -9,5 +9,6 @@ provides = ["sigmaos-email"]
 depends_on = []
 
 [maturity]
-status = "Scaffold"
-test_evidence = "cargo test"
+status = "Implemented"
+test_evidence = "8 AAA unit tests (header unfold, mbox split, maildir scan, QP/base64 decode, multipart extraction); clippy/fmt clean; smoke-tested on maildir + mbox fixtures"
+next_milestone = "MH folder support, threading, compose/reply via SMTP submission, notmuch-style query syntax"

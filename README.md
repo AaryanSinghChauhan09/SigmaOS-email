@@ -1,26 +1,46 @@
 # SigmaOS-email
 
-- **Description:** Email/mail component for SigmaOS — currently a minimal scaffold; see STATUS.md for maturity
-- **Language:** rust · **Maturity:** Scaffold
-- **Implementation:** Rust crate — 1 source file(s), ~56 non-empty LOC
+- **Description:** Local mail reader for SigmaOS — maildir + mbox list/read/count with MIME text/plain extraction (QP + base64)
+- **Language:** rust · **Maturity:** Implemented
+- **Implementation:** Rust crate — 1 source file(s), ~511 non-empty LOC
 - **Tests:** inline/unit tests detected
 - **Provides:** `sigmaos-email`
 
+## CLI
+
+```
+sigmaos-email — SigmaOS local mail reader (maildir + mbox)
+
+USAGE:
+    sigmaos-email list <maildir|mbox> [N]     List messages (default 20, newest first)
+    sigmaos-email read <maildir|mbox> <N>    Print message N (1-based)
+    sigmaos-email count <maildir|mbox>       Count messages
+    sigmaos-email --help | --version
+
+MAILDIR: pass a maildir root (new/, cur/) or an mbox file; detected
+automatically. Default mailbox: $MAILDIR or ~/Maildir.
+```
+
+## Next milestone
+
+MH folder support, threading, compose/reply via SMTP submission, notmuch-style query syntax
+
 ## Test evidence
 
-cargo test
+8 AAA unit tests (header unfold, mbox split, maildir scan, QP/base64 decode, multipart extraction); clippy/fmt clean; smoke-tested on maildir + mbox fixtures
 
 ## Quick start
 
 ```sh
 cargo build --release
-cargo run --release --
+cargo run --release -- --help
 # or install: cargo install --path .
 ```
 
 ## What's next
 
-- Implement the declared `[contract] provides` surface with real, tested code — no placeholders (see AGENTS.md).
+- Declared next milestone: MH folder support, threading, compose/reply via SMTP submission, notmuch-style query syntax
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## Build & Test

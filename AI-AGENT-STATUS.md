@@ -7,12 +7,12 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 ## Current working status
 
 - **Component:** SigmaOS-email
-- **Description:** Email/mail component for SigmaOS — currently a minimal scaffold; see STATUS.md for maturity
-- **Implementation:** Rust — 1 source file(s), ~56 LOC + 1 shell script(s), ~78 LOC
-- **Language:** rust · **Maturity:** Scaffold
+- **Description:** Local mail reader for SigmaOS — maildir + mbox list/read/count with MIME text/plain extraction (QP + base64)
+- **Implementation:** Rust — 1 source file(s), ~511 LOC + 1 shell script(s), ~78 LOC
+- **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** docs: regenerate README from component state (2026-12-23)
-- **Working tree:** clean
+- **Last commit:** docs(readme): regenerate README — accurate test detection, manifest sync (2026-12-23)
+- **Working tree:** 6 uncommitted change(s)
 
 ## Connection status
 
@@ -25,9 +25,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 ## What's next
 
-- **Declared maturity:** `Scaffold`
-- **Test evidence:** cargo test
-- Implement the declared `[contract] provides` surface with real, tested code — no placeholders (see AGENTS.md).
+- **Declared maturity:** `Implemented`
+- **Next milestone:** MH folder support, threading, compose/reply via SMTP submission, notmuch-style query syntax
+- **Test evidence:** 8 AAA unit tests (header unfold, mbox split, maildir scan, QP/base64 decode, multipart extraction); clippy/fmt clean; smoke-tested on maildir + mbox fixtures
+- Declared next milestone: MH folder support, threading, compose/reply via SMTP submission, notmuch-style query syntax
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## AI agent rules for future development

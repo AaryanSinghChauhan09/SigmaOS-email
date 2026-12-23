@@ -4,6 +4,8 @@
 
 ### Added
 
+- real local mail reader: maildir + mbox support, list/read/count, RFC-5322 headers, MIME text/plain extraction with QP/base64 decode (2026-12-24)
+
 - initial SigmaOS-email (2026-12-11, `1ee48ce`)
 
 ### Fixed
