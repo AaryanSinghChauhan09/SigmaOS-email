@@ -2,7 +2,7 @@
 
 Welcome to the SigmaOS-email documentation.
 
-Email/mail component for SigmaOS — currently a minimal scaffold; see STATUS.md for maturity.
+Local mail reader for SigmaOS — maildir + mbox list/read/count with MIME text/plain extraction (QP + base64).
 
 ## Pages
 
