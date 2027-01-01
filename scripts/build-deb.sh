@@ -89,7 +89,7 @@ Section: utils
 Priority: optional
 Depends: libc6
 Description: Local mail reader for SigmaOS — maildir + mbox list/read/count with MIME text/plain extraction (QP + base64)
- Local mail reader for SigmaOS — maildir + mbox list/read/count with MIME text/plain extraction (QP + base64)
+ SigmaOS component: Local mail reader for SigmaOS — maildir + mbox list/read/count with MIME text/plain extraction (QP + base64)
 CTL
 
 PKG_DESC="$(sed -n 's/^Description: //p' "${STAGE}/DEBIAN/control" | head -1)"
