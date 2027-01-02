@@ -1,6 +1,7 @@
 ## SigmaOS-email
 
 - [Home](Home.md) — SigmaOS-email Wiki
+- [Development-Plan](Development-Plan.md) — SigmaOS-email — Development Plan
 - [email_Wiki](email_Wiki.md) — SigmaOS-email Component Wiki
 
 ## Fleet
